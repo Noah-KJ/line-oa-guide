@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 台灣 LINE 官方帳號｜費用、加值項目與推播計費懶人包</title>
+  <meta name="description" content="一次看懂 2026/11 最新 LINE 官方帳號月費方案、高用量加購試算、2027 專屬ID 漲價預警、藍綠盾與 Chat Pro 等加值項目，以及個人／群組推播計費防雷指南。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026 台灣 LINE 官方帳號｜費用、加值剝皮與推播計費懶人包" />
+  <meta property="og:description" content="含互動式月費試算器與推播扣點情境快查：手動聊天免費，但 API Push 進 50 人群組一次扣 50 則！" />
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --muted-bg: #f1f5f9;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --muted-fg: #475569;
+      --primary: #06c755;
+      --primary-dark: #04a346;
+      --primary-fg: #ffffff;
+      --blue: #2563eb;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #06c755;
+      --chart-2: #f59e0b;
+      --chart-3: #3b82f6;
+      --chart-4: #8b5cf6;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --muted-bg: #1e293b;
+      --border: #273449;
+      --fg: #f1f5f9;
+      --muted-fg: #94a3b8;
+      --primary: #06c755;
+      --primary-dark: #22d36b;
+      --primary-fg: #041b0d;
+      --blue: #60a5fa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #06c755;
+      --chart-2: #fbbf24;
+      --chart-3: #60a5fa;
+      --chart-4: #a78bfa;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 32px 24px 56px; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 640px) {
+      .card-lg { padding: 28px; }
+    }
+    .card-highlight {
+      border: 2px solid var(--primary);
+    }
+
+    h1, h2, h3 { margin: 0; line-height: 1.35; }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sec-title { font-size: 20px; font-weight: 800; margin-top: 2px; }
+    .muted { color: var(--muted-fg); }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .font-bold { font-weight: 700; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Tints & Badges */
+    .tint-primary { background: color-mix(in srgb, var(--primary) 11%, transparent); border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); }
+    .tint-blue    { background: color-mix(in srgb, var(--blue) 11%, transparent);    border: 1px solid color-mix(in srgb, var(--blue) 30%, transparent); }
+    .tint-success { background: color-mix(in srgb, var(--success) 11%, transparent); border: 1px solid color-mix(in srgb, var(--success) 32%, transparent); }
+    .tint-warning { background: color-mix(in srgb, var(--warning) 13%, transparent); border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent); }
+    .tint-error   { background: color-mix(in srgb, var(--error) 11%, transparent);   border: 1px solid color-mix(in srgb, var(--error) 32%, transparent); }
+    .tint-muted   { background: var(--muted-bg); border: 1px solid var(--border); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .c-primary { color: var(--primary-dark); }
+    .c-blue    { color: var(--blue); }
+    .c-success { color: var(--success); }
+    .c-warning { color: var(--warning); }
+    .c-error   { color: var(--error); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-pill {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-pill:hover { border-color: var(--primary); }
+    .btn-pill[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* Grids */
+    .grid { display: grid; gap: 16px; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-12 { grid-template-columns: 1fr; }
+    @media (min-width: 640px) {
+      .sm-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .col-7 { grid-column: span 7; }
+      .col-5 { grid-column: span 5; }
+    }
+
+    /* Hero */
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: space-between;
+    }
+    @media (min-width: 768px) {
+      .hero-top { flex-direction: row; align-items: flex-start; }
+    }
+    .hero-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-top: 10px;
+    }
+    @media (min-width: 640px) { .hero-title { font-size: 28px; } }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .divider-top {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .nav-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+    }
+    .nav-link {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color 0.15s;
+    }
+    .nav-link:hover { border-color: var(--primary); }
+
+    /* Plan cards */
+    .plan-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .price-big { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+    .quota-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    .plan-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted-fg);
+    }
+    .plan-list li { display: flex; align-items: flex-start; gap: 8px; }
+    .plan-foot {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted-fg);
+    }
+
+    /* Inputs */
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 12px;
+      transition: border-color 0.15s;
+    }
+    .check-card:hover { border-color: var(--primary); }
+    .span-2 { grid-column: span 1; }
+    @media (min-width: 640px) { .span-2 { grid-column: span 2; } }
+
+    /* Bars */
+    .bar-track {
+      width: 100%;
+      height: 13px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+    }
+    .bar-flat {
+      width: 100%;
+      height: 13px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* SVG wrapper */
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .svg-scroll svg {
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+      display: block;
+    }
+
+    /* Footer */
+    .footer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    @media (min-width: 640px) {
+      .footer-card { flex-direction: row; align-items: center; }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .card { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO HEADER -->
+    <header class="card card-lg">
+      <div class="hero-top">
+        <div style="min-width:0; flex:1;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span class="badge tint-success c-success">✓ 2026/11 最新費率已核對</span>
+            <span class="badge tint-warning c-warning">⚠ 2027/03 專屬ID 預告翻倍漲</span>
+          </div>
+          <h1 class="hero-title">台灣 LINE 官方帳號｜費用、加值剝皮與推播計費懶人包</h1>
+          <p class="text-sm muted" style="margin-top:8px; max-width:660px;">
+            一張頁看懂「基本月費、專屬ID、藍綠盾、Chat Pro、通知型訊息」每一筆錢怎麼收，並徹底釐清「主動發訊息給個人或群組，到底什麼時候免費、什麼時候會大噴錢」。
+          </p>
+        </div>
+
+        <div class="hero-actions no-print">
+          <button type="button" id="theme-toggle" class="btn" title="切換淺色／深色模式">🌙 深色模式</button>
+          <button type="button" onclick="window.print()" class="btn">🖨️ 列印 / 存 PDF</button>
+        </div>
+      </div>
+
+      <!-- 3 Quick Myth-Busters -->
+      <div class="grid sm-grid-3 divider-top">
+        <div class="tint-muted" style="border-radius:12px; padding:12px 14px; display:flex; gap:10px; align-items:flex-start;">
+          <span style="font-size:18px; line-height:1.1;">🛡️</span>
+          <div>
+            <div class="text-xs font-bold">藍盾審核其實 $0 免費</div>
+            <p class="text-xs muted" style="margin-top:3px;">貴的是前置條件「專屬ID」；舊版灰盾已全面取消。</p>
+          </div>
+        </div>
+        <div class="tint-muted" style="border-radius:12px; padding:12px 14px; display:flex; gap:10px; align-items:flex-start;">
+          <span style="font-size:18px; line-height:1.1;">💸</span>
+          <div>
+            <div class="text-xs font-bold">剝皮重災區在「加值疊加」</div>
+            <p class="text-xs muted" style="margin-top:3px;">月費＋專屬ID＋Chat Pro＋第三方外掛，容易不知不覺破千。</p>
+          </div>
+        </div>
+        <div class="tint-muted" style="border-radius:12px; padding:12px 14px; display:flex; gap:10px; align-items:flex-start;">
+          <span style="font-size:18px; line-height:1.1;">⚡</span>
+          <div>
+            <div class="text-xs font-bold">計費看「管道」不看誰先講</div>
+            <p class="text-xs muted" style="margin-top:3px;">後台聊天手動打字免費；API Push 到 50 人群組一次扣 50 則！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anchor Navigation -->
+      <nav class="nav-strip divider-top no-print" aria-label="章節導覽">
+        <span class="text-xs muted font-bold">快速跳轉：</span>
+        <a href="#sec-plans" class="nav-link">1. 月費方案與試算</a>
+        <a href="#sec-shields" class="nav-link">2. 盾牌與專屬ID漲價</a>
+        <a href="#sec-addons" class="nav-link">3. 全加值剝皮地圖</a>
+        <a href="#sec-billing" class="nav-link">4. 推播計費防雷圖</a>
+        <span class="text-xs muted" style="margin-left:auto;">※ 金額除標註外皆為新台幣未稅價</span>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: PLANS & INTERACTIVE CALCULATOR -->
+    <section id="sec-plans">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">STEP 01 · 固定底薪</div>
+          <h2 class="sec-title">基本訊息用量方案（2026/11/1 新制）</h2>
+        </div>
+        <span class="text-xs muted">免費則數不變，中／高用量月費各漲 NT$200，同步綁入 OA PLUS</span>
+      </div>
+
+      <div class="grid grid-3" style="margin-bottom:16px;">
+        <!-- Light -->
+        <div class="card plan-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge tint-muted muted">新手試水溫</span>
+              <span style="font-size:20px;">🌱</span>
+            </div>
+            <h3 style="font-size:18px; font-weight:800; margin-top:10px;">輕用量方案</h3>
+            <div class="price-row">
+              <span class="price-big tabular">NT$0</span>
+              <span class="text-xs muted">/ 月</span>
+            </div>
+            <div class="quota-box tint-muted">
+              <div class="text-xs muted">每月免費訊息額度</div>
+              <div style="font-size:20px; font-weight:800;" class="tabular">200 則</div>
+            </div>
+            <ul class="plan-list">
+              <li><span class="c-error font-bold">✕</span> 不可加購訊息（用完即停發）</li>
+              <li><span class="c-error font-bold">✕</span> 不含 OA PLUS 進階經營平台</li>
+              <li><span class="c-success font-bold">✓</span> 1對1聊天、關鍵字回覆仍無限免費</li>
+            </ul>
+          </div>
+          <div class="plan-foot">適合：純客服接單、幾乎不群發的超小型店家</div>
+        </div>
+
+        <!-- Medium -->
+        <div class="card plan-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge tint-blue c-blue">中小店家主力</span>
+              <span style="font-size:20px;">⚡</span>
+            </div>
+            <h3 style="font-size:18px; font-weight:800; margin-top:10px;">中用量方案</h3>
+            <div class="price-row">
+              <span class="price-big tabular">NT$1,000</span>
+              <span class="text-xs muted">/ 月</span>
+              <span class="text-xs muted" style="text-decoration:line-through;">原 $800</span>
+            </div>
+            <div class="text-xs muted" style="margin-top:2px;">含稅約 NT$1,050｜平均每則約 $0.33</div>
+            <div class="quota-box tint-blue">
+              <div class="text-xs muted">每月免費訊息額度</div>
+              <div style="font-size:20px; font-weight:800;" class="tabular c-blue">3,000 則</div>
+            </div>
+            <ul class="plan-list">
+              <li><span class="c-error font-bold">✕</span> 不可加購（超量須手動升至高用量）</li>
+              <li><span class="c-success font-bold">✓</span> <span><strong style="color:var(--fg);">免費升級 OA PLUS</strong>（自動貼標／開店幫手）</span></li>
+              <li><span class="c-warning font-bold">!</span> 單月一破 3,000 則就直接升「高用量」</li>
+            </ul>
+          </div>
+          <div class="plan-foot">適合：好友 500–1,500 人、每月群發 2–4 次</div>
+        </div>
+
+        <!-- High -->
+        <div class="card card-highlight plan-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge tint-primary c-primary">唯一可加購</span>
+              <span style="font-size:20px;">🚀</span>
+            </div>
+            <h3 style="font-size:18px; font-weight:800; margin-top:10px;">高用量方案</h3>
+            <div class="price-row">
+              <span class="price-big tabular">NT$1,400</span>
+              <span class="text-xs muted">/ 月</span>
+              <span class="text-xs muted" style="text-decoration:line-through;">原 $1,200</span>
+            </div>
+            <div class="text-xs muted" style="margin-top:2px;">含稅約 NT$1,470｜平均每則約 $0.23</div>
+            <div class="quota-box tint-primary">
+              <div class="text-xs muted">每月免費訊息額度</div>
+              <div style="font-size:20px; font-weight:800;" class="tabular c-primary">6,000 則 + 無上限加購</div>
+            </div>
+            <ul class="plan-list">
+              <li><span class="c-success font-bold">✓</span> <span><strong style="color:var(--fg);">加購 1～50,000 則</strong>：NT$0.20 / 則</span></li>
+              <li><span class="c-success font-bold">✓</span> <span><strong style="color:var(--fg);">加購 50,001 則起</strong>：NT$0.15 / 則（階梯累進）</span></li>
+              <li><span class="c-success font-bold">✓</span> 免費升級 OA PLUS＋商家俱樂部可申請折抵</li>
+            </ul>
+          </div>
+          <div class="plan-foot">適合：好友 1,500 人以上、電商／餐飲／診所穩定推播</div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CALCULATOR -->
+      <div class="card card-lg">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px;">
+          <div>
+            <h3 style="font-size:16px; font-weight:800;">🧮 互動試算：我每個月「實際會被剝掉多少錢」？</h3>
+            <p class="text-xs muted" style="margin-top:3px;">拖拉滑桿或勾選加值項目，即時算出最省方案與含稅真實月支出</p>
+          </div>
+          <label style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; cursor:pointer;">
+            <input id="calc-tax" type="checkbox" checked />
+            顯示含 5% 營業稅金額
+          </label>
+        </div>
+
+        <div class="grid grid-12" style="align-items:start;">
+          <!-- Left controls -->
+          <div class="col-7" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="tint-muted" style="border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="text-xs font-bold">每月預計主動推播總則數</span>
+                <span id="calc-msg-display" class="tabular font-bold c-primary" style="font-size:18px;">4,500 則</span>
+              </div>
+              <input id="calc-msg-slider" type="range" min="0" max="80000" step="100" value="4500" />
+              <div style="display:flex; justify-content:space-between;" class="text-xs muted tabular">
+                <span>0</span><span>200</span><span>3,000</span><span>6,000</span><span>56,000</span><span>80,000</span>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; padding-top:4px;">
+                <button type="button" class="btn" onclick="setMsg(150)">小店 150 則</button>
+                <button type="button" class="btn" onclick="setMsg(2500)">中量 2,500 則</button>
+                <button type="button" class="btn" onclick="setMsg(5000)">高量 5,000 則</button>
+                <button type="button" class="btn" onclick="setMsg(20000)">電商 20,000 則</button>
+                <button type="button" class="btn" onclick="setMsg(65000)">大量 65,000 則</button>
+              </div>
+            </div>
+
+            <div class="grid sm-grid-2" style="gap:10px;">
+              <label class="check-card">
+                <input id="opt-chatpro" type="checkbox" />
+                <div>
+                  <div class="font-bold">聊天進階方案 Chat Pro</div>
+                  <div class="muted">+ NT$100 / 月（5年紀錄、AI 客服β）</div>
+                </div>
+              </label>
+
+              <label class="check-card">
+                <input id="opt-id-now" type="checkbox" checked />
+                <div>
+                  <div class="font-bold">專屬ID（現行年繳攤提）</div>
+                  <div class="muted">+ NT$60 / 月（網頁年繳 $720）</div>
+                </div>
+              </label>
+
+              <label class="check-card tint-warning span-2">
+                <input id="opt-id-2027" type="checkbox" />
+                <div>
+                  <div class="font-bold">模擬 2027/03 專屬ID 漲價後攤提</div>
+                  <div class="muted">改以 + NT$125 / 月計算（網頁 / Android 年繳 $1,500）</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Right output -->
+          <div class="col-5 tint-primary" style="border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="text-xs font-bold muted">系統建議方案</span>
+              <span id="calc-plan-badge" class="badge tint-success c-success">高用量方案</span>
+            </div>
+
+            <div>
+              <div class="text-xs muted">預估每月總支出 <span id="calc-tax-label">（含 5% 稅）</span></div>
+              <div id="calc-total" class="tabular" style="font-size:32px; font-weight:800; margin-top:2px;">NT$1,533</div>
+            </div>
+
+            <div id="calc-breakdown" class="text-xs" style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:6px;"></div>
+
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div class="text-xs muted">費用組成比例</div>
+              <div id="calc-bar" class="bar-track"></div>
+              <div id="calc-legend" style="display:flex; flex-wrap:wrap; gap:10px;" class="text-xs muted"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SHIELDS & PREMIUM ID -->
+    <section id="sec-shields">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">STEP 02 · 門面與身分</div>
+          <h2 class="sec-title">盾牌真相 ＆ 專屬ID 2027 漲價預警</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-12">
+        <!-- 3 Shields -->
+        <div class="col-7 card" style="display:flex; flex-direction:column; gap:14px;">
+          <h3 class="text-sm font-bold">官方帳號三種等級（舊版「灰盾」已取消）</h3>
+
+          <div class="tint-muted" style="border-radius:12px; padding:14px; display:flex; gap:14px; align-items:flex-start;">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style="flex-shrink:0; color:var(--muted-fg);">
+              <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <text x="20" y="25" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">無</text>
+            </svg>
+            <div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                <strong class="text-sm">一般帳號（無盾牌）</strong>
+                <span class="badge tint-success c-success">免費開設</span>
+              </div>
+              <p class="text-xs muted" style="margin-top:4px;">
+                個人即可免審核建立，配發亂碼 ID。基本功能皆有，但<strong>無法在 LINE 搜尋欄被用戶搜到</strong>，且無法主動開 1 對 1 對話。
+              </p>
+            </div>
+          </div>
+
+          <div class="tint-blue" style="border-radius:12px; padding:14px; display:flex; gap:14px; align-items:flex-start;">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style="flex-shrink:0; color:var(--blue);">
+              <path d="M20 4L7 9.5v9.2c0 8.2 5.5 15.6 13 17.8 7.5-2.2 13-9.6 13-17.8V9.5L20 4z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2"/>
+              <path d="M14.5 20.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                <strong class="text-sm">認證帳號（藍盾）</strong>
+                <span class="badge tint-success c-success">審核 $0 免費</span>
+                <span class="badge tint-warning c-warning">前提：需買專屬ID</span>
+              </div>
+              <p class="text-xs muted" style="margin-top:4px;">
+                須先買專屬ID 並附合法營業／組織證明文件。通過後<strong>可被 LINE 關鍵字搜尋</strong>、可投加好友廣告、可串通知型訊息，還能<strong>從聯絡人主動找未發言好友開 1 對 1 聊天</strong>。
+              </p>
+            </div>
+          </div>
+
+          <div class="tint-primary" style="border-radius:12px; padding:14px; display:flex; gap:14px; align-items:flex-start;">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style="flex-shrink:0; color:var(--primary-dark);">
+              <path d="M20 4L7 9.5v9.2c0 8.2 5.5 15.6 13 17.8 7.5-2.2 13-9.6 13-17.8V9.5L20 4z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 12l2.2 4.5 5 .7-3.6 3.5.8 5-4.4-2.3-4.4 2.3.8-5-3.6-3.5 5-.7L20 12z" fill="currentColor"/>
+            </svg>
+            <div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                <strong class="text-sm">企業官方帳號（綠盾）</strong>
+                <span class="badge tint-muted muted">官方邀請制</span>
+              </div>
+              <p class="text-xs muted" style="margin-top:4px;">
+                無法自行付費申請，須先成為藍盾並由 LINE 官方依企業規模主動邀請，享有進階企業級 API 資源。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Premium ID Bar Chart -->
+        <div class="col-5 card" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <h3 class="text-sm font-bold">專屬ID 價格比較（未稅）</h3>
+              <span class="badge tint-error c-error">漲幅逾 +100%</span>
+            </div>
+            <p class="text-xs muted" style="margin-top:6px;">
+              預計 <strong>2027 年 3 月起</strong>全面翻倍調漲。購買務必走「網頁版／Android」，避開 iOS 蘋果稅！
+            </p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div>
+              <div style="display:flex; justify-content:space-between;" class="text-xs">
+                <span class="font-bold">網頁版 / Android（年繳）</span>
+                <span class="tabular font-bold"><span class="muted">$720 → </span><span class="c-error">$1,500</span></span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:5px; margin-top:6px;">
+                <div class="bar-flat"><div style="width:34.3%; height:100%; background:var(--chart-1);"></div></div>
+                <div class="bar-flat"><div style="width:71.4%; height:100%; background:var(--error);"></div></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between;" class="text-xs">
+                <span class="font-bold">iOS 內購（年繳，最貴！）</span>
+                <span class="tabular font-bold"><span class="muted">$1,038 → </span><span class="c-error">$2,100</span></span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:5px; margin-top:6px;">
+                <div class="bar-flat"><div style="width:49.4%; height:100%; background:var(--chart-1);"></div></div>
+                <div class="bar-flat"><div style="width:100%; height:100%; background:var(--error);"></div></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between;" class="text-xs">
+                <span class="font-bold">線下結帳 AGP（月繳）</span>
+                <span class="tabular font-bold"><span class="muted">$60/月 → </span><span class="c-error">$125/月</span></span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:5px; margin-top:6px;">
+                <div class="bar-flat"><div style="width:34.3%; height:100%; background:var(--chart-1);"></div></div>
+                <div class="bar-flat"><div style="width:71.4%; height:100%; background:var(--error);"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border);" class="text-xs">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span style="display:inline-flex; align-items:center; gap:5px;"><span class="dot" style="background:var(--chart-1);"></span>現行價</span>
+              <span style="display:inline-flex; align-items:center; gap:5px;"><span class="dot" style="background:var(--error);"></span>2027/03 預告價</span>
+            </div>
+            <span class="c-warning font-bold">漲前續約省 $780+</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ADD-ONS MAP -->
+    <section id="sec-addons">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">STEP 03 · 剝皮全地圖</div>
+          <h2 class="sec-title">除了月費與專屬ID，還有哪些會花到錢的項目？</h2>
+        </div>
+        <span class="text-xs muted">按花錢體感一次盤點，避免莫名其妙被疊加收費</span>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge tint-warning c-warning">官方小額月租</span>
+            <span class="text-sm font-bold tabular">NT$100 / 月</span>
+          </div>
+          <h3 class="text-sm font-bold">💬 聊天進階方案（Chat Pro）</h3>
+          <p class="text-xs muted">
+            <strong>最容易漏掉的新項目！</strong>專攻 1 對 1 客服：聊天紀錄從 6 個月變 <strong>5 年＋備份下載</strong>、標籤 5→300 個、記事本 1→1,000 個，並解鎖官方 <strong>AI 聊天機器人（β）</strong>。
+          </p>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge tint-success c-success">中高用量內含</span>
+            <span class="text-sm font-bold tabular">NT$0 附贈</span>
+          </div>
+          <h3 class="text-sm font-bold">🧩 OA PLUS 進階經營平台</h3>
+          <p class="text-xs muted">
+            含自動貼標、開店幫手、AI 文案幫手等分眾經營工具。2026/11 漲月費後<strong>中、高用量直接免費綁定</strong>；輕用量帳號不適用。
+          </p>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge tint-blue c-blue">按量計費（代簡訊）</span>
+            <span class="text-sm font-bold tabular">NT$0.2 / 則</span>
+          </div>
+          <h3 class="text-sm font-bold">🔔 通知型訊息（LON）</h3>
+          <p class="text-xs muted">
+            限藍／綠盾＋串接技術夥伴。用手機號碼雜湊直接傳給<strong>非好友</strong>，成功送達才收費。比簡訊便宜，但<strong>嚴禁行銷促銷</strong>，限出貨／預約／繳費等必要通知。
+          </p>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge tint-blue c-blue">預算競價</span>
+            <span class="text-sm font-bold">依成效計費</span>
+          </div>
+          <h3 class="text-sm font-bold">📣 加好友廣告（後台投放）</h3>
+          <p class="text-xs muted">
+            限藍／綠盾。在 LINE 版位曝光導粉，自訂每日／總預算。與月費帳單分開，月底結算、次月 10 日前後另扣。
+          </p>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge tint-error c-error">最貴隱形成本</span>
+            <span class="text-sm font-bold">數千～數萬/年</span>
+          </div>
+          <h3 class="text-sm font-bold">🔌 外掛模組市集 / 第三方 CRM</h3>
+          <p class="text-xs muted">
+            預約訂位、會員集點、抽獎、或漸強 MAAC / Super 8 / Omnichat 等工具。<strong>注意：串第三方仍要付 LINE 本身的 Push 推播費（剝兩層皮）！</strong>
+          </p>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge tint-error c-error">品牌大預算</span>
+            <span class="text-sm font-bold">數十萬起 / 檔</span>
+          </div>
+          <h3 class="text-sm font-bold">🎨 企業贊助貼圖 ＆ 商家俱樂部</h3>
+          <p class="text-xs muted">
+            企業貼圖為專案報價，專攻短期爆量增粉。另推薦自操帳號<strong>免費加入「LINE 商家俱樂部」</strong>，消費累星可換加購訊息費折抵金回血！
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PUSH MESSAGE BILLING -->
+    <section id="sec-billing">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">STEP 04 · 最關鍵防雷</div>
+          <h2 class="sec-title">推播定義大解密：主動發給「個人」或「群組」到底扣不扣？</h2>
+        </div>
+      </div>
+
+      <div class="card card-lg" style="display:flex; flex-direction:column; gap:20px;">
+        <!-- Flowchart SVG -->
+        <div class="svg-scroll">
+          <svg viewBox="0 0 880 265" role="img" aria-label="LINE 官方帳號訊息計費判斷圖">
+            <rect x="295" y="8" width="290" height="44" rx="12" fill="var(--primary)"/>
+            <text x="440" y="35" text-anchor="middle" fill="var(--primary-fg)" font-size="14" font-weight="700">這則訊息是從哪裡送出去的？</text>
+
+            <path d="M360 52 V76 H200 V98" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <path d="M520 52 V76 H680 V98" fill="none" stroke="var(--error)" stroke-width="2.5"/>
+
+            <!-- Left FREE -->
+            <rect x="16" y="98" width="406" height="156" rx="14" fill="var(--success)" fill-opacity="0.09" stroke="var(--success)" stroke-width="1.8"/>
+            <rect x="32" y="110" width="166" height="26" rx="13" fill="var(--success)"/>
+            <text x="115" y="128" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">🟢 不扣則數（完全免費）</text>
+
+            <text x="34" y="159" fill="var(--fg)" font-size="13" font-weight="700">1. 後台「聊天」手動 1 對 1 對話</text>
+            <text x="48" y="176" fill="var(--muted-fg)" font-size="12">含藍盾從「聯絡人」主動找未發言好友開聊（有限時防洗版）</text>
+
+            <text x="34" y="200" fill="var(--fg)" font-size="13" font-weight="700">2. 後台「聊天」在群組內手動打字</text>
+            <text x="48" y="217" fill="var(--muted-fg)" font-size="12">需被拉進群且開啟聊天模式，人工發言不扣額度</text>
+
+            <text x="34" y="241" fill="var(--fg)" font-size="13" font-weight="700">3. 歡迎訊息 / 自動＆關鍵字回覆 / Reply API</text>
+
+            <!-- Right PAID -->
+            <rect x="442" y="98" width="422" height="156" rx="14" fill="var(--error)" fill-opacity="0.09" stroke="var(--error)" stroke-width="1.8"/>
+            <rect x="458" y="110" width="180" height="26" rx="13" fill="var(--error)"/>
+            <text x="548" y="128" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">🔴 會扣則數（計費推播）</text>
+
+            <text x="460" y="159" fill="var(--fg)" font-size="13" font-weight="700">1. 後台群發 / 分眾 / 漸進式訊息</text>
+            <text x="474" y="176" fill="var(--muted-fg)" font-size="12">依「實際送達人數 × 次數」扣除免費或加購額度</text>
+
+            <text x="460" y="200" fill="var(--fg)" font-size="13" font-weight="700">2. Messaging API 主動發給「個人」</text>
+            <text x="474" y="217" fill="var(--muted-fg)" font-size="12">Push / Multicast / Broadcast / Narrowcast → 1 人扣 1 則</text>
+
+            <text x="460" y="241" fill="var(--error)" font-size="13" font-weight="700">3. API Push 主動發給「群組」→ 按人數扣！</text>
+          </svg>
+        </div>
+
+        <!-- Warning + Tip -->
+        <div class="grid grid-2">
+          <div class="tint-error" style="border-radius:12px; padding:16px;">
+            <div class="text-xs font-bold c-error" style="margin-bottom:6px;">💣 最大地雷：API Push 到群組的算法</div>
+            <p class="text-xs">
+              很多人以為把機器人拉進 50 人群組，用程式排程推播 1 則提醒只算「1 個聊天室 = 1 則」。錯！LINE 官方是按<strong>「群組內成員數（不含官方帳號）」</strong>計算——推 1 次直接扣 <strong>50 則</strong>！
+            </p>
+          </div>
+          <div class="tint-success" style="border-radius:12px; padding:16px;">
+            <div class="text-xs font-bold c-success" style="margin-bottom:6px;">💡 省錢必學：一次塞滿「多氣泡」仍只算 1 則</div>
+            <p class="text-xs">
+              同一次發送裡，<strong>後台群發最多可塞 3 個對話框</strong>（例如文字＋圖片＋優惠券）、<strong>API 單次最多塞 5 個物件</strong>，對每位好友都<strong>只扣 1 則</strong>，千萬別分三次按發送！
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Scenario Checker -->
+        <div style="border-top:1px solid var(--border); padding-top:18px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <h3 class="text-sm font-bold">🧪 實戰情境快查：點一下就知道扣不扣錢</h3>
+            <span class="text-xs muted">點擊下方常見情境切換說明</span>
+          </div>
+          <div id="scenario-buttons" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+          <div id="scenario-result" style="border-radius:12px; padding:16px;" class="text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="card footer-card text-xs muted">
+      <div>
+        <strong style="color:var(--fg);">最省錢防剝皮心法：</strong>
+        能用「手動 1 對 1／關鍵字／Reply API」就別用 Push；群發每次塞滿 3 氣泡；買專屬ID 務必走網頁版（趕 2027/03 漲價前）；高用量別忘記免費加入「LINE 商家俱樂部」拿折抵。
+      </div>
+      <div style="flex-shrink:0; font-family:ui-monospace, SFMono-Regular, Menlo, monospace;">Updated 2026-12</div>
+    </footer>
+
+  </div>
+
+  <script>
+    // --- THEME TOGGLE ---
+    const themeBtn = document.getElementById('theme-toggle');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (prefersDark) document.documentElement.classList.add('dark');
+    function syncThemeBtn() {
+      const isDark = document.documentElement.classList.contains('dark');
+      themeBtn.textContent = isDark ? '☀️ 淺色模式' : '🌙 深色模式';
+    }
+    syncThemeBtn();
+    themeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      syncThemeBtn();
+    });
+
+    // --- CALCULATOR ---
+    const msgSlider = document.getElementById('calc-msg-slider');
+    const msgDisplay = document.getElementById('calc-msg-display');
+    const taxCheckbox = document.getElementById('calc-tax');
+    const taxLabel = document.getElementById('calc-tax-label');
+    const optChatPro = document.getElementById('opt-chatpro');
+    const optIdNow = document.getElementById('opt-id-now');
+    const optId2027 = document.getElementById('opt-id-2027');
+
+    optId2027.addEventListener('change', () => {
+      if (optId2027.checked) optIdNow.checked = false;
+      updateCalc();
+    });
+    optIdNow.addEventListener('change', () => {
+      if (optIdNow.checked) optId2027.checked = false;
+      updateCalc();
+    });
+
+    function setMsg(val) {
+      msgSlider.value = val;
+      updateCalc();
+    }
+
+    function fmt(n) {
+      return 'NT$' + Math.round(n).toLocaleString('zh-TW');
+    }
+
+    function updateCalc() {
+      const msgs = parseInt(msgSlider.value, 10);
+      const withTax = taxCheckbox.checked;
+      const taxRate = withTax ? 1.05 : 1.0;
+
+      msgDisplay.textContent = msgs.toLocaleString('zh-TW') + ' 則';
+      taxLabel.textContent = withTax ? '（含 5% 稅）' : '（未稅）';
+
+      let planName = '輕用量方案';
+      let baseFee = 0;
+      let extraFee = 0;
+      let extraNote = '';
+
+      if (msgs <= 200) {
+        planName = '輕用量方案';
+        baseFee = 0;
+      } else if (msgs <= 3000) {
+        planName = '中用量方案';
+        baseFee = 1000;
+      } else {
+        planName = '高用量方案';
+        baseFee = 1400;
+        const over = Math.max(0, msgs - 6000);
+        if (over > 0) {
+          const tier1 = Math.min(over, 50000);
+          const tier2 = Math.max(0, over - 50000);
+          extraFee = tier1 * 0.2 + tier2 * 0.15;
+          extraNote = tier2 > 0
+            ? `前 50,000 則×$0.2 + 後 ${tier2.toLocaleString()} 則×$0.15`
+            : `${tier1.toLocaleString()} 則 × $0.2`;
+        }
+      }
+
+      const chatProFee = optChatPro.checked ? 100 : 0;
+      const idFee = optId2027.checked ? 125 : (optIdNow.checked ? 60 : 0);
+      const idLabel = optId2027.checked ? '專屬ID（2027 漲價攤提）' : '專屬ID（現行年繳攤提）';
+
+      const subtotal = baseFee + extraFee + chatProFee + idFee;
+      const grandTotal = subtotal * taxRate;
+
+      document.getElementById('calc-plan-badge').textContent = planName;
+      document.getElementById('calc-total').textContent = fmt(grandTotal);
+
+      const rows = [
+        { label: `基本月費（${planName}）`, val: baseFee, color: 'var(--chart-1)' },
+      ];
+      if (extraFee > 0) rows.push({ label: `加購訊息費（${extraNote}）`, val: extraFee, color: 'var(--chart-2)' });
+      if (chatProFee > 0) rows.push({ label: '聊天進階方案 Chat Pro', val: chatProFee, color: 'var(--chart-3)' });
+      if (idFee > 0) rows.push({ label: idLabel, val: idFee, color: 'var(--chart-4)' });
+
+      document.getElementById('calc-breakdown').innerHTML = rows.map(r => `
+        <div style="display:flex; justify-content:space-between; gap:8px;">
+          <span class="muted">${r.label}</span>
+          <span class="font-bold tabular">${fmt(r.val * taxRate)}</span>
+        </div>
+      `).join('') + (withTax && subtotal > 0 ? `
+        <div style="display:flex; justify-content:space-between; gap:8px; padding-top:6px; border-top:1px solid var(--border);" class="muted">
+          <span>未稅小計 ${fmt(subtotal)} + 5% 營業稅</span>
+          <span class="tabular">${fmt(subtotal * 0.05)}</span>
+        </div>
+      ` : '');
+
+      const barEl = document.getElementById('calc-bar');
+      const legendEl = document.getElementById('calc-legend');
+      if (subtotal === 0) {
+        barEl.innerHTML = `<div style="width:100%; height:100%; background:var(--success); opacity:0.35;"></div>`;
+        legendEl.innerHTML = `<span>目前完全免費（0 元起家！）</span>`;
+      } else {
+        barEl.innerHTML = rows.filter(r => r.val > 0).map(r => {
+          const pct = (r.val / subtotal) * 100;
+          return `<div style="width:${pct.toFixed(1)}%; height:100%; background:${r.color};" title="${r.label}"></div>`;
+        }).join('');
+        legendEl.innerHTML = rows.filter(r => r.val > 0).map(r => {
+          const pct = Math.round((r.val / subtotal) * 100);
+          return `<span style="display:inline-flex; align-items:center; gap:5px;"><span class="dot" style="background:${r.color};"></span>${r.label.split('（')[0]} ${pct}%</span>`;
+        }).join('');
+      }
+    }
+
+    [msgSlider, taxCheckbox, optChatPro].forEach(el => el.addEventListener('input', updateCalc));
+    updateCalc();
+
+    // --- SCENARIO QUICK CHECKER ---
+    const scenarios = [
+      {
+        title: '小編在群組手動打字聊天',
+        paid: false,
+        badge: '🟢 免費（0 則）',
+        detail: '只要官方帳號已被邀請進群，且後台開啟「接受邀請加入群組」與聊天模式，由真人在後台「聊天」介面手動發送訊息，完全不扣訊息則數。'
+      },
+      {
+        title: '藍盾從聯絡人主動私訊客人',
+        paid: false,
+        badge: '🟢 免費（0 則）',
+        detail: '認證帳號（藍盾／綠盾）即使客人還沒發言，也能從後台「聯絡人」主動開 1 對 1 聊天室打字，這屬於手動 1 對 1 聊天，不扣則數！（但有限時防洗版上限，例如每小時最多開 200 個不同聊天室，且禁止純廣告推銷。）'
+      },
+      {
+        title: 'API 半夜自動推播到 50 人群組',
+        paid: true,
+        badge: '🔴 扣 50 則！',
+        detail: '透過 Messaging API（Push API）主動推播到群組／多人聊天室，不是算 1 則，而是以「群組內成員人數（排除官方帳號）」計算！50 人群組推一次就噴 50 則。'
+      },
+      {
+        title: '客人敲機器人，程式立刻回他',
+        paid: false,
+        badge: '🟢 免費（0 則）',
+        detail: '只要系統是在收到客人訊息當下，利用短時效的 replyToken 呼叫「Reply API」回覆，無論一天回幾萬次都 100% 免費。'
+      },
+      {
+        title: '系統主動傳訂單出貨通知（API）',
+        paid: true,
+        badge: '🔴 扣 1 則（或 LON $0.2）',
+        detail: '若用 Messaging API 的 Push API 主動推給單一好友，會扣 1 則方案額度；若改用「通知型訊息 LON」則每成功送達收 NT$0.2（優點是對方沒加好友也收得到）。'
+      },
+      {
+        title: '後台一次群發 3 個對話框給 1,000 人',
+        paid: true,
+        badge: '🔴 扣 1,000 則（不是 3,000！）',
+        detail: '在後台「同一則群發」內最多可塞 3 個氣泡（例如文字＋圖片＋優惠券），對每位好友仍只算 1 則，總計消耗 1,000 則。'
+      },
+      {
+        title: '設定新好友加入後第 3 天自動發券',
+        paid: true,
+        badge: '🔴 每送達 1 人扣 1 則',
+        detail: '這是「漸進式訊息（Step Message）」，雖然設定功能免費，但每次實際觸發並送達給好友時，都會消耗 1 則推播額度。（剛加入當下的「歡迎訊息」才是免費的！）'
+      }
+    ];
+
+    const btnContainer = document.getElementById('scenario-buttons');
+    const resBox = document.getElementById('scenario-result');
+
+    function selectScenario(idx) {
+      const s = scenarios[idx];
+      Array.from(btnContainer.children).forEach((b, i) => {
+        b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+      resBox.className = `text-xs ${s.paid ? 'tint-error' : 'tint-success'}`;
+      resBox.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px;">
+          <strong class="text-sm">${s.title}</strong>
+          <span class="badge ${s.paid ? 'tint-error c-error' : 'tint-success c-success'}">${s.badge}</span>
+        </div>
+        <p>${s.detail}</p>
+      `;
+    }
+
+    scenarios.forEach((s, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-pill';
+      btn.textContent = s.title;
+      btn.addEventListener('click', () => selectScenario(i));
+      btnContainer.appendChild(btn);
+    });
+    selectScenario(0);
+  </script>
+</body>
+</html>
